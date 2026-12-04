@@ -1,8 +1,8 @@
 # Store Tracking for GA4
 
-A WordPress plugin that adds the Google tag (GA4), a Consent Mode v2 cookie banner and GA4 ecommerce events to a WooCommerce store. Events go straight to Google Analytics 4, so Google Tag Manager is not needed.
+A WordPress plugin that adds the Google tag (GA4), an optional Consent Mode v2 cookie banner and GA4 ecommerce events to a WooCommerce store. Events go straight to Google Analytics 4, so Google Tag Manager is not needed.
 
-**Version:** 1.2.0
+**Version:** 1.2.1
 
 ## Requirements
 
@@ -45,7 +45,13 @@ Cart changes are detected on the server, so classic, AJAX, block and custom orde
 
 ## Cookie consent
 
-The built-in banner offers **Accept all**, **Analytics only** and **Reject**, and uses Google Consent Mode v2.
+The built-in banner is **off by default**. While it is off, the plugin sets no consent defaults, so use another consent tool if your visitors need to give consent. To turn it on, add this to `wp-config.php`:
+
+```php
+define( 'STG_COOKIE_BANNER', true );
+```
+
+When on, it offers **Accept all**, **Analytics only** and **Reject**, and uses Google Consent Mode v2.
 
 - In the EEA, the United Kingdom and Switzerland, consent is denied until the visitor chooses.
 - Elsewhere, consent is granted by default.
@@ -62,14 +68,14 @@ Optional constants for `wp-config.php`:
 | --- | --- | --- |
 | `STG_GA4_ID` | not set | Overrides the ID saved in the admin |
 | `STG_ITEM_ID` | `'id'` | Use `'id'` or `'sku'` as the item ID. Match your Merchant Center feed |
-| `STG_COOKIE_BANNER` | `true` | Set to `false` if you use another consent tool |
+| `STG_COOKIE_BANNER` | `false` | Set to `true` to show the built-in consent banner |
 | `STG_HIDE_PRICES_FROM_GUESTS` | `false` | Set to `true` to leave prices out of product, list and cart data for logged-out visitors |
 
 Example:
 
 ```php
 define( 'STG_ITEM_ID', 'sku' );
-define( 'STG_COOKIE_BANNER', false );
+define( 'STG_COOKIE_BANNER', true );
 ```
 
 ## Custom button names
@@ -86,6 +92,7 @@ Deleting the plugin removes the saved GA4 ID and the "purchase already tracked" 
 
 ## Changelog
 
+- **1.2.1**: The cookie banner and consent defaults are now off by default.
 - **1.2.0**: GA4 ID can be changed in the admin. No ID is built in.
 - **1.1.0**: Sends events directly to GA4 without Tag Manager.
 - **1.0.1**: Added uninstall cleanup and readme.

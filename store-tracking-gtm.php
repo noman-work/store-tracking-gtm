@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Store Tracking for GA4
  * Plugin URI:        https://wa.me/8801888737916
- * Description:       Google tag (GA4), Consent Mode v2 cookie banner and GA4 ecommerce events for WooCommerce.
- * Version:           1.2.0
+ * Description:       Google tag (GA4), optional Consent Mode v2 cookie banner and GA4 ecommerce events for WooCommerce.
+ * Version:           1.2.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /* Settings. Each one can be overridden in wp-config.php. */
 // The GA4 ID is set under Settings > Store Tracking. STG_GA4_ID in wp-config.php overrides it.
 defined( 'STG_ITEM_ID' ) || define( 'STG_ITEM_ID', 'id' );                  // 'id' or 'sku'. Must match your Merchant Center feed.
-defined( 'STG_COOKIE_BANNER' ) || define( 'STG_COOKIE_BANNER', true );      // false if you install another consent tool.
+defined( 'STG_COOKIE_BANNER' ) || define( 'STG_COOKIE_BANNER', false );     // true to show the built-in consent banner.
 defined( 'STG_HIDE_PRICES_FROM_GUESTS' ) || define( 'STG_HIDE_PRICES_FROM_GUESTS', false ); // true for private B2B pricing.
 
 add_action(
@@ -33,7 +33,7 @@ add_action(
 
 final class Store_Tracking_GTM {
 
-	const VERSION = '1.2.0';
+	const VERSION = '1.2.1';
 
 	/** Product IDs rendered on this page. */
 	private static $seen = array();
